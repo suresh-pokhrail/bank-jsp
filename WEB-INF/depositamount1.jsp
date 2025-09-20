@@ -1,0 +1,347 @@
+<%@ page import="java.util.*" %>
+<%@ page import="java.sql.*" %>
+<%
+
+String user= request.getParameter("user");
+int accno= Integer.parseInt(request.getParameter("accno"));
+String name = null;
+String account_type = null;
+int balance = 0;
+      Connection con=null;
+      Statement st=null;
+      ResultSet rt=null;
+    
+      int found=0;
+      try {
+          Class.forName("com.mysql.jdbc.Driver");
+          con=DriverManager.getConnection("jdbc:mysql://localhost:3306/bank","root","root");
+          st=con.createStatement();
+           rt=st.executeQuery("select accno,name,account_type,balance from account where accno='"+accno+"'");
+       while(rt.next())
+       {
+        accno=rt.getInt("accno");
+        name=rt.getString("name");
+        account_type=rt.getString("account_type");
+        balance=rt.getInt("balance");
+       }
+       rt.close();
+       st.close();
+       con.close();
+ 
+
+     }catch(Exception e) 
+      {
+            System.out.println(e);
+      }
+
+%>
+<html>
+<head>
+
+<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<meta http-equiv="content-type" content="text/html;charset=utf-8" /> 
+    <meta charset="utf-8">
+    <!-- to tell Microsoft Internet Explorer to use the latest rendering engine ( edge )-->
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=1.0">
+    
+    <!-- Site Metas -->
+    <title>Deposit Amount</title>  
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="img/bank.jpg" type="image/x-icon" />   
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="css/responsive.css">
+	<script src="js/modernizr.js"></script> <!-- Modernizr is a JavaScript library that detects the features available in a user's browser.-->
+
+<head>
+
+<style>
+.btn{
+color:darkblack;
+}
+.btn:hover{
+    color:grey;
+}
+</style>
+<head>
+<body>
+ <div class="container-fluid" style="background-color:grey">
+ <div class="heading"  class="heading" align=center>
+	<h1>Deposit Amount</h1>
+ </div>
+</div>
+<br>
+<Section class="container"> 
+
+   <br><br><br>
+  
+  <table  align="center">
+  <tr><td>Account Name:</td>
+  <td> <input class="form-control" type="text" value="<%=name%>" readonly="true" name="account_name" id="account_name"></td></tr>
+
+  <tr><td>Account Type:</td>
+  <td> <input class="form-control" type="text" value="<%=account_type%>" readonly="true" name="account_type" id="account_type"></td></tr>
+
+  <tr><td>Balance:</td>
+  <td> <input class="form-control" type="text" value="<%=balance%>" readonly="true" name="balance" id="balance"></td></tr>
+
+   <tr><td>Account No. :</td>
+  <td> <input class="form-control" type="text" value="<%=accno%>" readonly="true" name="accno" id="accno"></td></tr>
+   </table>
+
+ <br><br>
+ <table   border="0" align="center" cellpadding="4" cellspacing="4">
+ <tr>
+ <td>Enter Deposit Amount:</td>
+ <td><input  class="form-control" type="text" value="" name="new_deposit_amount" id="new_deposit_amount" maxlength="5">
+  </td></tr>
+ 
+ <tr>
+ <td >Remark:</td>
+<td> <textarea class="form-control" id="remark" name="remark" rows="3" cols="25"></textarea>
+  </td></tr>
+
+  <tr>
+  <td align="left" vslign="top">
+  <input class="btn" type="button" value="Proceed" onClick="deposit_amount()"></td></tr>
+  </table>
+</section>
+<br><br>
+ <div class="container-fluid" style="background-color:grey">
+  <div class="row px-md-n5">
+   <!-- Footer -->
+       <div class="copyrights">
+        <div class="container">
+            <div class="footer-distributed">
+                <div class="footer-left">
+                
+                    </p>
+                    <p class="footer-company-name">All Rights Reserved. &copy; 
+                        <script>document.write(new Date().getFullYear());</script> 
+                         Design By : 
+                    <b>Suresh</b></p>
+                </div>
+            </div>
+        </div><!-- end container -->
+    </div><!-- end copyrights -->
+    <!-- End Footer -->
+  </div>
+  </div>
+
+<script type="text/javascript">
+ function deposit_amount()
+ {
+   try
+     {  
+       var accno=document.getElementById("accno").value;
+           if(Number(accno)==0)
+            {
+              alert("Please Search Account No.");
+              document.getElementById("accountno_to_search").focus();
+              return false;
+            }
+  
+     var new_deposit_amount=document.getElementById("new_deposit_amount").value;
+          if(isNaN(new_deposit_amount))
+            {
+              alert("Numeric is required");
+              document.getElementById("new_deposit_amount").focus();
+              return false;
+            }
+  new_deposit_amount=Math.round(new_deposit_amount);
+     document.getElementById("new_deposit_amount").value=new_deposit_amount;
+  
+           if(Number(new_deposit_amount)<=0)
+             {
+              alert("Greater Number is Required");
+              document.getElementById("new_deposit_amount").focus();
+              return false;
+             }
+   
+ var con=confirm("Are you Sure want to continue");
+  if(con==false)
+    {  
+      return false;
+     }
+
+  var url="depositamount?accno="+accno;
+      url=url+"&new_deposit_amount="+new_deposit_amount;
+      url=url+"&remark="+document.getElementById("remark").value;
+   
+
+   xmlhttp=new XMLHttpRequest();
+   xmlhttp.onreadystatechange=handleServerRespose_deposit;
+   xmlhttp.open("POST",url,true);
+   xmlhttp.send();
+
+  }//try
+  catch(e)
+   {
+    alert(e);
+    return false;
+   } 
+}//function 
+
+function handleServerRespose_deposit()
+{
+ try
+    {
+     if(xmlhttp.readyState==4)
+        {
+          if(xmlhttp.status==200)
+             {
+               alert(xmlhttp.responseText);
+            
+                 document.getElementById("account_name").value="";
+                 document.getElementById("account_type").value="";
+                 document.getElementById("balance").value="";
+                 document.getElementById("accno").value="";
+
+                 document.getElementById("new_deposit_amount").value="";
+                 document.getElementById("remark").value="";
+    
+                    xmlhttp=null;
+              }
+            }
+
+      }//try
+      catch(e)
+       {
+  
+        alert(e);
+       }
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

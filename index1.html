@@ -1,0 +1,126 @@
+
+<html lang="en">
+<head>
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+ <meta http-equiv="content-type" content="text/html;charset=utf-8" /> 
+    <meta charset="utf-8">
+    <!-- to tell Microsoft Internet Explorer to use the latest rendering engine ( edge )-->
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=1.0">
+    
+    <!-- Site Metas -->
+    <title>Welcome to Bank</title>  
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="" type="image/x-icon" />   
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="css/responsive.css">
+	<script src="js/modernizr.js"></script> <!-- Modernizr is a JavaScript library that detects the features available in a user's browser.-->
+
+</head>
+<body id="page-top" class="politics_version">
+
+    <!-- LOADER -->
+    <div id="preloader">
+        <div id="main-ld">
+			<div id="loader"></div>  
+		</div>
+    </div><!-- end loader -->
+    <!-- END LOADER -->
+
+  <form action=index method=post onSubmit="return submitt()">
+ 
+   <table align=center border=3px >
+      <tr>
+         <td>Enter Login Id </td>
+         <td><input type=text maxLength=25 name=loginid id=loginid> </td>
+      </tr>
+      <tr>
+        <td> Enter Login Password</td>
+        <td><input type=password maxLength=25 name=loginpassword id=loginpassword></td>
+      </tr> 
+     <tr align=center>
+       <td > <input type=submit> </td>
+     </tr>
+   </table>
+
+  </form>
+
+
+<script>
+
+
+function submitt()
+ {  
+   try
+     { 
+       
+        var loginid=document.getElementById("loginid").value;
+        	if(loginid.length==0)
+	        {
+        	 alert("Loginid is empty"); 
+         	return false;
+        	}
+
+               if(loginid.length>25)
+               {
+               alert("Loginid is character exeeds"); 
+               return false;
+                }
+         
+            for(var value=0;value<loginid.length;value++)
+              {
+                var  ch=loginid.charAt(value);
+                if((ch>='A' && ch<='Z') ||(ch>='a' && ch<='z'))
+                   {}
+                   else
+                   {
+                    alert("Invalid login character in loginid");
+                    return false;
+                   }     
+               }
+        var loginpwd=document.getElementById("loginpassword").value;
+              if(loginpwd.length==0)
+                {
+                 alert("loginpassword is empty"); 
+                 return false;
+                }
+    
+              if(loginpwd.length>25)
+                {
+                 alert("loginpassword is character exeeds"); 
+                 return false;
+                }
+              for(var value=0;value<loginpwd.length;value++)
+                 {
+                  var ch=loginpwd.charAt(value);
+                   if(ch>='A' && ch<='Z' ||ch>='a' && ch<='z')
+                     {}
+                     else
+                     {
+                       alert("Invalid login character in loginid");
+                       return false;
+                     }     
+                  }
+
+     }//try
+     catch(e)
+     { 
+       alert(e);
+     }
+ }//onsubmit
+</script>
+
+
+
+</body>
+</html>
